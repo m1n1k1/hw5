@@ -1,0 +1,54 @@
+{
+  "info": {
+    "id": "ses_d8ebcf38cffekSloewHhTDRzbq",
+    "title": "Аудитория для клуба orbit"
+  },
+  "messages": [
+    {
+      "type": "user",
+      "text": "в какую аудиторию идти на встречу с клубом с id orbit?"
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool",
+          "id": "call_a000093b8fc449f18d0ca4ec",
+          "name": "execute",
+          "state": {
+            "status": "completed",
+            "input": {
+              "code": "const res = await tools.clubs.lookup_club_room({ club_id: \"orbit\" });\nreturn res;"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"result\":\"Б-204\"}"
+              }
+            ],
+            "metadata": {
+              "toolCalls": [
+                {
+                  "tool": "clubs.lookup_club_room",
+                  "status": "completed",
+                  "input": {
+                    "club_id": "orbit"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Встреча с клубом **orbit** проходит в аудитории **Б-204**."
+        }
+      ]
+    }
+  ]
+}
